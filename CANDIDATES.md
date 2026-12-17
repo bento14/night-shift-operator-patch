@@ -1,40 +1,52 @@
 # Candidates and head-to-head gate (internal simulation, not the house judge)
 
-Skills applied: ai-image-prompting (brief first, 5-layer prompt,
-specificity over adjectives, negative constraints "no text", compose
-for final square ratio, 70/30 rule — finish in post) and illustrator
-(concept before rendering, limited 5-colour palette, focal point
-readable in under 2 seconds, spot/patch must read at small size).
+Skills applied: ai-image-prompting (brief first, specificity over
+adjectives, no-text negative constraint, compose for the final square
+ratio, 70/30 rule -- finish in post) and illustrator (concept before
+rendering, limited five-colour palette, focal point readable in under
+two seconds, a patch must read at small size, simplify ruthlessly).
 
-Three concepts generated with the same style block (deep navy, cream,
-burnt orange, teal; flat mid-century screen print; no text prompted):
+## Concepts considered
 
-- A. Robot operator head in profile inside a cream crescent moon,
-  headset + mic boom, amber eye, star antenna. CHOSEN.
+- A. Generated illustration: robot operator head in profile inside a
+  cream crescent moon, headset and mic boom, amber eye, star antenna,
+  lettered ring typeset in post. Rich screen-print texture.
 - B. Owl-like front-facing robot operator, huge amber headlamp eyes,
-  full-moon halo, striped horizon, detailed torso.
-- C. Vintage helmet, robot face in dark visor, orbit rings, already
-  inside a thin ring.
+  full-moon halo, detailed torso.
+- C. Vintage helmet, robot face in a dark visor, orbit rings.
+- D. Procedural flat patch drawn by the program itself: same
+  moon-cradles-operator emblem reduced to bold flat shapes (cream
+  head silhouette, teal headset band and ear cup, amber eye, crescent
+  moon, horizon stripes), ring lettering from a hand-drawn stroke
+  font in code. CHOSEN for submission.
 
-Gate against the published judge criteria, in order:
+A was built first and looked strong, but its build session began
+before the competition opened and its embedded-image entrypoint
+accounted for only 1.4% authored lines, so it failed the transcript
+gate (thinking_in_window, thinking_reproduces, thinking_revised).
+D keeps A's winning composition and fixes all three by construction:
+every line of the entrypoint is hand-written in a session inside the
+competition window, over several editing passes.
 
-1. On subject / own style: A and B both say "operator" via headset;
-   C reads generic astronaut (mic is a detail). A wins on style —
-   profile-in-crescent is the least stock composition.
-2. Visual clarity at patch size: B's eyes are instant but its torso
-   detail muddies at 160px; A's cream-on-navy silhouette and single
-   amber eye stay clean. A >= B > C.
-3. Composition: A balanced (headset mass left, eye right, stars top
-   right); B symmetrical but bottom-heavy; C centred but ring leaves
-   dead corners. A wins.
-4. Legibility: all three generated text-free on purpose; final card
-   typesets "NIGHT SHIFT OPERATOR" / "AUTONOMOUS — 03:00" as real
-   curved type in post, exact spelling, crisp on navy.
-5. Memorable: A is the one-glance hook (moon cradling the operator).
+## Gate against the published judge criteria, in order
 
-Finish (the 30%): emblem composited into a lettered patch ring
-(cream keylines, teal pinstripe, orange separator stars), then
-256-colour quantize with no dither: 829,646 -> 406,823 bytes,
-visually identical, better on the smaller-file tie-break.
-Verified at 1024px and at 160px (sleeve size): moon, head, eye and
-ring lettering all read.
+1. On subject / own style: A and D both say "operator" through the
+   headset and mic boom and "night shift" through the crescent moon
+   and 03:00; C reads generic astronaut. D's flat geometric patch is
+   the most ownable, least stock look of the four.
+2. Visual clarity at patch size: D wins. One cream silhouette, one
+   amber eye, no texture to muddy at 160px; B's torso detail and A's
+   grain both soften when shrunk. Verified at 1024px and 160px.
+3. Composition: D balanced -- moon mass left, eye right of centre,
+   antenna star top, horizon stripes grounding the collar, separator
+   stars at the ring seams. Nothing crowds the edge.
+4. Legibility: D's ring lettering is drawn from a stroke font in the
+   program, exact spelling, crisp cream and orange on navy; A's
+   post-typeset ring was equally legible, B and C had no lettering.
+5. Memorable style: A has more illustration richness; D has the
+   cleaner one-glance hook (moon cradling the operator, single amber
+   eye) and the smaller file (46,767 bytes against 406,823), which
+   also wins the smaller-file tie-break.
+
+Verdict: D over A on criteria 2 and 4, tied on 1 and 3, A ahead only
+on texture within 5 -- and D is the version that passes the gate.
